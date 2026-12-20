@@ -1,0 +1,159 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Three films crossword: unlock your gift</title>
+<meta name="claude:search" content="An interactive crossword game with 72 clues drawn from three films: Interstellar, 10 Things I Hate About You and The Da Vinci Code. Type answers into the grid, check letters, and click clues to jump. Completing it opens a chest that reveals a gift card link. Also called a film screenplay crossword or puzzle gift.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: scrollable grid on the left, clue lists on the right; stacks on phones */
+:root{--bg:#f3f4f6;--panel:#ffffff;--fg:#15181d;--muted:#5d6672;--line:#c3c9d1;--cell:#ffffff;--block:#1c2430;--sel:#ffd84d;--word:#cfe3ff;--accent:#1f4fd8;--ok:#1d7a46;--bad:#c4372c;
+--display:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141a;--panel:#181e27;--fg:#e8ebef;--muted:#9aa4b1;--line:#394352;--cell:#1f2733;--block:#0a0d12;--sel:#b8932a;--word:#243a5e;--accent:#7ea2ff;--ok:#4cc486;--bad:#ff7b6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141a;--panel:#181e27;--fg:#e8ebef;--muted:#9aa4b1;--line:#394352;--cell:#1f2733;--block:#0a0d12;--sel:#b8932a;--word:#243a5e;--accent:#7ea2ff;--ok:#4cc486;--bad:#ff7b6e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--body);padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{max-width:1200px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+h1{font:600 30px/1.1 var(--display);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 14px var(--body);padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--accent)}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.p{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+main{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.gridwrap{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:78vh}
+#grid{display:grid;width:max-content;gap:0;outline:none;touch-action:manipulation}
+.c{width:30px;height:30px;position:relative}
+.c.l{background:var(--cell);border:1px solid var(--line);margin:0 -1px -1px 0;display:flex;align-items:center;justify-content:center;font:600 16px var(--body);text-transform:uppercase;cursor:pointer;user-select:none}
+.c.l.w{background:var(--word)}.c.l.s{background:var(--sel)}
+.c.l.ok{color:var(--ok)}.c.l.bad{color:var(--bad)}
+.c i{position:absolute;top:1px;left:2px;font:500 9px/1 var(--body);color:var(--muted);font-style:normal}
+.clues{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.now{background:var(--word);border-radius:6px;padding:10px 12px;min-height:58px}
+.now b{font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:60vh;overflow:auto}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}}
+h2{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;position:sticky;top:0;background:var(--panel);padding:2px 0}
+ol{list-style:none;margin:0;padding:0}
+li{padding:5px 6px;border-radius:5px;cursor:pointer;font-size:13.5px;display:flex;gap:6px}
+li:hover{background:var(--bg)}li.a{background:var(--word)}li.done{color:var(--muted);text-decoration:line-through}
+li span{font-weight:600;min-width:24px;font-variant-numeric:tabular-nums}
+.msg{min-height:20px;font-weight:600}
+.bar{max-width:1200px;margin:0 auto 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:14px}
+.chest{flex:none;width:72px;height:84px;display:flex;align-items:flex-end;justify-content:center;background:none;border:0;padding:0;cursor:default}
+.chest img{image-rendering:pixelated;max-width:none;height:auto}
+.chest.open{cursor:pointer}
+.chest.shake img{animation:shk .5s}
+@keyframes shk{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+.bar .t{flex:1;min-width:0}
+.bar .l{font-weight:600}
+.track{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.track i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.bar .h{color:var(--muted);font-size:13px}
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(10,13,18,.6);padding:16px}
+.card{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:24px;max-width:440px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.card h2{position:static;font:600 24px/1.15 var(--display);letter-spacing:0;text-transform:none;color:var(--fg);margin:0;padding:0}
+.card p{margin:0}
+.card img{image-rendering:pixelated;height:auto;max-width:none}
+.gift{word-break:break-all;background:var(--bg);border:2px dashed var(--line);border-radius:6px;padding:10px;font-size:13px;width:100%}
+.card a.go{display:inline-block;text-decoration:none;font:600 15px var(--body);background:var(--accent);color:var(--bg);padding:10px 18px;border-radius:6px}
+.card a.go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+</style>
+<header>
+<div><h1>Interstellar, 10 Things and The Da Vinci Code</h1><p class="sub">72 clues from the three scripts. Tap a square, type, tap again to switch direction. Finish the whole crossword to open the chest and reveal your gift card.</p></div>
+<div class="tools"><button id="chk">Check</button><button id="rev">Hint: reveal word</button><button id="clr">Clear</button></div>
+</header>
+<div class="bar"><button class="chest" id="chest" aria-label="Locked chest"><img id="chestimg" alt=""></button>
+<div class="t"><div class="l" id="prog"></div><div class="track"><i id="fill"></i></div><div class="h" id="hint">Fill every square correctly to unlock the chest.</div></div></div>
+<main>
+<div class="gridwrap"><div id="grid" tabindex="0" aria-label="Crossword grid"></div></div>
+<section class="clues"><div class="now" id="now">Select a square to begin.</div><div class="msg" id="msg"></div>
+<div class="cols"><div><h2>Across</h2><ol id="ac"></ol></div><div><h2>Down</h2><ol id="dn"></ol></div></div></section>
+</main>
+<div class="modal" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="wt"><div class="card"><img id="winimg" alt=""><h2 id="wt">Crossword complete!</h2><p>The chest is open. Here is your gift card:</p><div class="gift" id="gifttext"></div><a class="go" id="giftbtn" target="_blank" rel="noopener">Open gift card</a><button id="close">Close</button></div></div>
+<script>
+// ---- Paste your gift card link here ----
+const GIFT_LINK = "https://www.amazon.in/g/SGABOSMJLAGB620A?ref=gc_yo";
+// ----------------------------------------
+const IMG_CLOSED="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAYAAAAmL5yKAAABAElEQVR4nJWTQWrCQBSGv4grEURCaIhQXYkH6BGE3kGIQk7gDaQ3yAkEM9AzKOQIXZfiKi1YRBEUQleFuIgzTppo0m83j+/9M4+ZgQu+5ya+5yaU8NczZHE4aQIQLuK7Abo3nQvD8D03Gc06SlivYuzuY2Hz9vOL/nNTrV9fNtR0Yb2KlVjUrDuS+q2jFoUUUStX7lMHaJgDfg4fmfnKaJgDYJMGhIFgOHb/tXMYCMBJA1pmmzAQRG9ORhrNOuyiU+5qe0/ftMz2dQQZ4jz8ZsRddALI1WWzCrBsi/12nzvm+/J4cwTLtoD4egtpoRq6m3vKVVFPWRaqfCSd6VwYAGdVI1iQQKxLNQAAAABJRU5ErkJggg==",IMG_OPEN="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAVCAYAAAB2Wd+JAAAA80lEQVR4nMWUvQnCUBSFvydphEAQiYbYuIGNI0Qs3ECQgBNkA3EDJwiEgBtYiBnBxg1sFBVEhYCNoIU+I/48n5WnPJyP+8PlCm4adDtnNBSEsQAwJNTuVXQ4oHMOwlgICW3mBy2sVLUY9hfXihJKolQJeb55zxrSlJBbPr2FlmuDJErxfBOA3LuAjvfqfAg+KxeEsXhsQSXPN0milPtWq/UlAJORowQbrRUA86mbzfgNes68LEdXfwTl4Co9ZgwAq1jgsN1pwVaxkIG2YwMwG+eVUK15vGXT7HJsx8Yt75WgLAD/2KqA6wfQuVUgu1Vp/PpzLtpVVoyANwywAAAAAElFTkSuQmCC";
+
+const D={"h": 35, "w": 35, "cells": [[null, null, null, "C", "A", "S", "E", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, "A", null, "H", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "B", null, null, null, null, null, null, null, null, null, null, null], [null, null, null, "M", "U", "R", "P", "H", null, null, null, null, null, "M", null, "L", null, null, null, null, null, null, null, "I", null, "W", null, null, null, null, null, null, null, null, null], [null, null, null, "E", null, "E", null, null, null, null, null, null, null, "A", null, "A", null, null, null, null, null, null, null, "A", null, "A", null, null, null, null, null, null, null, null, null], [null, null, null, "R", null, "W", null, "C", null, null, null, null, null, "D", null, "Z", null, null, null, null, null, null, null, "N", null, "T", null, null, null, null, null, null, null, null, null], [null, null, null, "O", null, null, null, "O", null, null, "L", null, null, "O", null, "A", "P", "P", "L", "E", null, null, null, "C", null, "C", null, null, null, null, null, null, null, null, null], [null, "M", "A", "N", "D", "E", "L", "L", "A", null, "A", null, null, "N", null, "R", null, null, null, null, "A", "T", "B", "A", "S", "H", null, null, null, null, null, null, null, null, null], [null, "A", null, null, null, null, null, "L", null, null, "N", null, null, "N", null, "U", null, null, null, null, null, null, "L", null, null, null, null, null, null, null, "F", null, null, null, null], [null, "N", null, null, null, null, null, "E", null, null, "G", null, "T", "A", "R", "S", null, null, null, null, "M", null, "A", null, null, null, "V", null, null, "W", "A", "L", "T", "E", "R"], [null, "N", null, null, "P", "A", "R", "T", "R", "I", "D", "G", "E", null, null, null, null, null, "T", "E", "A", "B", "I", "N", "G", null, "I", null, "P", null, "C", null, null, null, null], [null, null, null, null, null, null, "O", null, null, null, "O", null, "M", null, null, "A", null, null, null, null, "G", null, "S", null, null, null, "T", null, "E", null, "H", null, "G", null, null], [null, null, null, null, null, null, "M", null, null, null, "N", null, "P", "A", "T", "R", "I", "C", "K", null, "D", null, "E", "N", "D", "U", "R", "A", "N", "C", "E", null, "U", null, null], [null, null, null, "M", null, null, "I", null, "B", null, null, null, "L", null, null, "I", null, null, null, null, "A", null, null, null, null, null, "U", null, "T", null, null, "K", "I", "P", "P"], [null, null, null, "O", null, null, "L", null, "A", null, null, null, "A", null, null, "N", null, null, "F", null, "L", null, null, null, "M", null, "V", null, "A", null, null, null, "T", null, null], [null, null, "G", "R", "A", "I", "L", null, "P", "R", "I", "O", "R", "Y", null, "G", null, "V", "I", "P", "E", "R", null, null, "I", null, "I", null, "C", null, null, null, "A", null, null], [null, null, null, "S", null, null, "Y", null, "H", null, null, null, null, null, null, "A", null, null, "B", null, "N", null, null, null, "C", null, "A", null, "L", "O", "U", "V", "R", "E", null], ["B", "O", "G", "E", "Y", null, null, null, "O", null, null, null, null, "W", "O", "R", "M", "H", "O", "L", "E", null, null, null, "H", null, "N", null, "E", null, null, null, null, null, null], [null, null, null, null, null, null, null, null, "M", null, null, null, null, null, null, "O", null, null, "N", null, null, null, null, null, "A", null, null, null, null, null, null, null, null, null, null], [null, "K", "E", "Y", "S", "T", "O", "N", "E", null, "H", null, null, null, null, "S", null, "S", "A", "U", "N", "I", "E", "R", "E", null, "R", null, null, null, null, null, null, null, null], [null, null, null, null, "I", null, null, null, "T", null, "A", "N", "A", "G", "R", "A", "M", null, "C", null, null, null, null, null, "L", null, "O", null, null, null, null, null, null, null, null], [null, "K", null, null, "L", null, null, null, null, null, "W", null, null, null, null, null, null, null, "C", null, null, null, null, null, null, null, "S", "O", "N", "N", "E", "T", null, null, null], ["P", "A", "D", "U", "A", null, null, "P", null, null, "K", null, null, null, null, null, null, "G", "I", "G", "G", "L", "E", "P", "U", "S", "S", null, null, null, null, null, null, null, null], [null, "T", null, null, "S", null, "C", "O", "O", "P", "E", "R", null, null, null, "B", null, "A", null, null, null, null, null, null, null, null, "L", null, null, null, "P", null, null, null, null], [null, null, null, null, null, null, null, "R", null, null, "R", null, null, "V", null, "L", null, "R", null, null, null, null, "S", null, null, null, "Y", null, null, null, "R", null, null, null, null], [null, null, null, null, null, null, null, "T", null, null, null, null, "H", "E", "M", "I", "N", "G", "W", "A", "Y", null, "A", null, null, null, "N", "E", "W", "T", "O", "N", null, null, null], [null, null, null, null, null, "C", "I", "L", "I", "C", "E", null, null, "R", null, "G", null, "A", null, null, null, null, "N", null, null, null, null, null, null, null, "M", null, null, null, null], [null, null, null, null, null, null, null, "A", null, null, null, null, null, "N", null, "H", null, "N", null, null, null, null, "D", null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, "N", null, null, null, "R", null, "E", null, "T", null, "T", "E", "S", "S", "E", "R", "A", "C", "T", null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, "D", "O", "Y", "L", "E", null, "T", null, null, null, "U", null, null, null, null, "I", null, "R", null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, "M", null, null, null, null, "S", "A", "R", "A", "H", null, "N", null, "Y", null, null, "O", null, null, null, null, null, null, null], [null, null, null, null, null, null, "S", "C", "U", "R", "V", "Y", null, null, null, null, "O", null, null, null, null, null, "E", null, "P", "E", "R", "K", "Y", null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "F", null, null, null, "J", null, null, null, "T", null, null, "R", null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "I", null, null, "S", "O", "P", "H", "I", "E", null, null, "A", null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "D", "A", "R", "T", null, "E", null, null, null, "X", null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null]], "ent": [{"n": 1, "d": "A", "w": "CASE", "r": 0, "c": 3, "clue": "Quieter robot who rides shotgun in the Ranger", "len": 4}, {"n": 1, "d": "D", "w": "CAMERON", "r": 0, "c": 3, "clue": "New student from North Dakota who falls for Bianca", "len": 7}, {"n": 2, "d": "D", "w": "SHREW", "r": 0, "c": 5, "clue": "Taming of the ___, Shakespeare play behind the film", "len": 5}, {"n": 3, "d": "D", "w": "BIANCA", "r": 1, "c": 23, "clue": "Younger Stratford sister who can't date until Kat does", "len": 6}, {"n": 4, "d": "A", "w": "MURPH", "r": 2, "c": 3, "clue": "Cooper's daughter, named after a famous law", "len": 5}, {"n": 5, "d": "D", "w": "MADONNA", "r": 2, "c": 13, "clue": "___ of the Rocks, painting that hid the key", "len": 7}, {"n": 6, "d": "D", "w": "LAZARUS", "r": 2, "c": 15, "clue": "Name of the earlier missions sent to scout twelve worlds", "len": 7}, {"n": 7, "d": "D", "w": "WATCH", "r": 2, "c": 25, "clue": "Gift from Cooper to Murph whose second hand carries data", "len": 5}, {"n": 8, "d": "D", "w": "COLLET", "r": 4, "c": 7, "clue": "Lieutenant who tracks the GPS dot", "len": 6}, {"n": 9, "d": "D", "w": "LANGDON", "r": 5, "c": 10, "clue": "Harvard symbologist wrongly suspected of murder", "len": 7}, {"n": 10, "d": "A", "w": "APPLE", "r": 5, "c": 15, "clue": "Final cryptex password, the fruit linked to Newton", "len": 5}, {"n": 11, "d": "A", "w": "MANDELLA", "r": 6, "c": 1, "clue": "Kat's Shakespeare-obsessed friend", "len": 8}, {"n": 11, "d": "D", "w": "MANN", "r": 6, "c": 1, "clue": "Dr. ___, the Lazarus scientist who faked his data", "len": 4}, {"n": 12, "d": "A", "w": "ATBASH", "r": 6, "c": 20, "clue": "Hebrew substitution cipher applied to Baphomet", "len": 6}, {"n": 13, "d": "D", "w": "BLAISE", "r": 6, "c": 22, "clue": "Mrs. ___, the English teacher", "len": 6}, {"n": 14, "d": "D", "w": "FACHE", "r": 7, "c": 30, "clue": "Bull-nicknamed captain of the Judicial Police", "len": 5}, {"n": 15, "d": "A", "w": "TARS", "r": 8, "c": 12, "clue": "Blunt, joke-cracking ex-military robot with a humor setting", "len": 4}, {"n": 15, "d": "D", "w": "TEMPLAR", "r": 8, "c": 12, "clue": "Knights ___, military arm of the Priory", "len": 7}, {"n": 16, "d": "D", "w": "MAGDALENE", "r": 8, "c": 20, "clue": "Mary ___, said to be the true Holy Grail", "len": 9}, {"n": 17, "d": "D", "w": "VITRUVIAN", "r": 8, "c": 26, "clue": "Da Vinci's ___ Man, imitated by Sauni\u00e8re's body", "len": 9}, {"n": 18, "d": "A", "w": "WALTER", "r": 8, "c": 29, "clue": "Obstetrician dad who forbids Bianca to date", "len": 6}, {"n": 19, "d": "A", "w": "PARTRIDGE", "r": 9, "c": 4, "clue": "___ Family, whose song Patrick sings under the classroom window", "len": 9}, {"n": 20, "d": "D", "w": "ROMILLY", "r": 9, "c": 6, "clue": "Physicist who waits 23 years aboard the Endurance", "len": 7}, {"n": 21, "d": "A", "w": "TEABING", "r": 9, "c": 18, "clue": "Knighted Grail historian with leg braces", "len": 7}, {"n": 22, "d": "D", "w": "PENTACLE", "r": 9, "c": 28, "clue": "Five-pointed star Sauni\u00e8re draws in blood", "len": 8}, {"n": 23, "d": "D", "w": "ARINGAROSA", "r": 10, "c": 15, "clue": "Opus Dei bishop who funds the plot", "len": 10}, {"n": 24, "d": "D", "w": "GUITAR", "r": 10, "c": 32, "clue": "Instrument Patrick buys for Kat", "len": 6}, {"n": 25, "d": "A", "w": "PATRICK", "r": 11, "c": 12, "clue": "Verona, the bad boy paid to date Kat", "len": 7}, {"n": 26, "d": "A", "w": "ENDURANCE", "r": 11, "c": 22, "clue": "Name of the ship that goes through the wormhole", "len": 9}, {"n": 27, "d": "D", "w": "MORSE", "r": 12, "c": 3, "clue": "Code Murph tried to read from the fallen books", "len": 5}, {"n": 28, "d": "D", "w": "BAPHOMET", "r": 12, "c": 8, "clue": "Horned fertility head the Templars allegedly worshipped", "len": 8}, {"n": 29, "d": "A", "w": "KIPP", "r": 12, "c": 31, "clue": "Dr. Mann's decommissioned robot that explodes", "len": 4}, {"n": 30, "d": "D", "w": "FIBONACCI", "r": 13, "c": 18, "clue": "Mathematician whose sequence forms the account number", "len": 9}, {"n": 31, "d": "D", "w": "MICHAEL", "r": 13, "c": 24, "clue": "Brainy senior who gives Cameron the school tour", "len": 7}, {"n": 32, "d": "A", "w": "GRAIL", "r": 14, "c": 2, "clue": "Sought treasure that is supposedly not a cup", "len": 5}, {"n": 33, "d": "A", "w": "PRIORY", "r": 14, "c": 8, "clue": "___ of Sion, the secret society", "len": 6}, {"n": 34, "d": "A", "w": "VIPER", "r": 14, "c": 17, "clue": "Joey's car that Kat backs into", "len": 5}, {"n": 35, "d": "A", "w": "LOUVRE", "r": 15, "c": 28, "clue": "Paris museum where the story opens", "len": 6}, {"n": 36, "d": "A", "w": "BOGEY", "r": 16, "c": 0, "clue": "Lowenstein, host of the big party", "len": 5}, {"n": 37, "d": "A", "w": "WORMHOLE", "r": 16, "c": 13, "clue": "Spherical shortcut to another galaxy, found near Saturn", "len": 8}, {"n": 38, "d": "A", "w": "KEYSTONE", "r": 18, "c": 1, "clue": "Wedge stone of an arch; also the Priory's encrypted secret", "len": 8}, {"n": 39, "d": "D", "w": "SILAS", "r": 18, "c": 4, "clue": "Albino monk named after a prisoner in Acts", "len": 5}, {"n": 40, "d": "D", "w": "HAWKER", "r": 18, "c": 10, "clue": "Make of Teabing's private jet", "len": 6}, {"n": 41, "d": "A", "w": "SAUNIERE", "r": 18, "c": 17, "clue": "Louvre curator murdered in the Grand Gallery", "len": 8}, {"n": 42, "d": "D", "w": "ROSSLYN", "r": 18, "c": 26, "clue": "Scottish chapel the final verse points to", "len": 7}, {"n": 43, "d": "A", "w": "ANAGRAM", "r": 19, "c": 10, "clue": "Word puzzle type behind the Mona Lisa message", "len": 7}, {"n": 44, "d": "D", "w": "KAT", "r": 20, "c": 1, "clue": "Shrewish older Stratford sister", "len": 3}, {"n": 45, "d": "A", "w": "SONNET", "r": 20, "c": 26, "clue": "Shakespeare form (#141) assigned in English class", "len": 6}, {"n": 46, "d": "A", "w": "PADUA", "r": 21, "c": 0, "clue": "High school's name, borrowed from Shakespeare", "len": 5}, {"n": 47, "d": "D", "w": "PORTLAND", "r": 21, "c": 7, "clue": "Oregon city where Padua High is set", "len": 8}, {"n": 48, "d": "A", "w": "GIGGLEPUSS", "r": 21, "c": 17, "clue": "Band Kat loves at Club Skunk", "len": 10}, {"n": 48, "d": "D", "w": "GARGANTUA", "r": 21, "c": 17, "clue": "Enormous black hole near Miller's planet", "len": 9}, {"n": 49, "d": "A", "w": "COOPER", "r": 22, "c": 6, "clue": "Ex-pilot farmer chosen to pilot the Endurance mission", "len": 6}, {"n": 50, "d": "D", "w": "BLIGHT", "r": 22, "c": 15, "clue": "Plant disease killing the world's crops", "len": 6}, {"n": 51, "d": "D", "w": "PROM", "r": 22, "c": 30, "clue": "Dance where Joey gets beaten up", "len": 4}, {"n": 52, "d": "D", "w": "VERNET", "r": 23, "c": 13, "clue": "Andre ___, Zurich bank president who helps then betrays them", "len": 6}, {"n": 53, "d": "D", "w": "SANDRINE", "r": 23, "c": 22, "clue": "Sister ___, nun at Saint-Sulpice killed by Silas", "len": 8}, {"n": 54, "d": "A", "w": "HEMINGWAY", "r": 24, "c": 12, "clue": "Author Kat calls an abusive misogynist with many cats", "len": 9}, {"n": 55, "d": "A", "w": "NEWTON", "r": 24, "c": 26, "clue": "Knight buried in Westminster Abbey whose tomb holds the clue", "len": 6}, {"n": 56, "d": "A", "w": "CILICE", "r": 25, "c": 5, "clue": "Spiked belt Silas wears on his thigh", "len": 6}, {"n": 57, "d": "D", "w": "REMY", "r": 27, "c": 11, "clue": "Teabing's manservant, fatally allergic to peanuts", "len": 4}, {"n": 58, "d": "A", "w": "TESSERACT", "r": 27, "c": 17, "clue": "Bookshelf-lined space where Cooper sees time as a dimension", "len": 9}, {"n": 59, "d": "D", "w": "CRYPTEX", "r": 27, "c": 24, "clue": "Da Vinci-designed cylinder vault with lettered dials", "len": 7}, {"n": 60, "d": "A", "w": "DOYLE", "r": 28, "c": 7, "clue": "Crew member swept away by the first giant wave", "len": 5}, {"n": 61, "d": "A", "w": "SARAH", "r": 29, "c": 16, "clue": "Name of Magdalene's daughter in the legend", "len": 5}, {"n": 61, "d": "D", "w": "SOFIA", "r": 29, "c": 16, "clue": "Greek word for wisdom, password to the first cryptex", "len": 5}, {"n": 62, "d": "D", "w": "OKRA", "r": 29, "c": 27, "clue": "Crop said to be having its last harvest ever", "len": 4}, {"n": 63, "d": "A", "w": "SCURVY", "r": 30, "c": 6, "clue": "Patrick's friend, with his name embroidered on his shirt", "len": 6}, {"n": 64, "d": "A", "w": "PERKY", "r": 30, "c": 24, "clue": "Miss ___, the cheery guidance counselor", "len": 5}, {"n": 65, "d": "D", "w": "JOEY", "r": 31, "c": 20, "clue": "Model-obsessed jock who pays Patrick to date Kat", "len": 4}, {"n": 66, "d": "A", "w": "SOPHIE", "r": 32, "c": 19, "clue": "Cryptographer who is Sauni\u00e8re's granddaughter", "len": 6}, {"n": 67, "d": "A", "w": "DART", "r": 33, "c": 15, "clue": "Make of Kat's battered baby-blue '75 car", "len": 4}]};
+const H=D.h,Wd=D.w,E=D.ent;
+const g=document.getElementById('grid');g.style.gridTemplateColumns=`repeat(${Wd},30px)`;
+const val={},cellEls={},nums={};
+E.forEach(e=>{nums[e.r+','+e.c]=e.n});
+let cur=null,dir='A';
+const key=(r,c)=>r+','+c;
+for(let r=0;r<H;r++)for(let c=0;c<Wd;c++){
+ const d=document.createElement('div');d.className='c';
+ if(D.cells[r][c]){d.classList.add('l');d.dataset.r=r;d.dataset.c=c;
+  if(nums[key(r,c)]){const i=document.createElement('i');i.textContent=nums[key(r,c)];d.appendChild(i)}
+  const t=document.createElement('span');d.appendChild(t);cellEls[key(r,c)]=d}
+ g.appendChild(d)}
+const cells=(e)=>Array.from({length:e.len},(_,i)=>e.d==='A'?[e.r,e.c+i]:[e.r+i,e.c]);
+const at=(r,c,d)=>E.filter(e=>e.d===d&&cells(e).some(p=>p[0]==r&&p[1]==c));
+function mk(list,d){const ol=document.getElementById(d==='A'?'ac':'dn');
+ E.filter(e=>e.d===d).forEach(e=>{const li=document.createElement('li');li.id='cl'+e.n+d;li.innerHTML=`<span>${e.n}</span><div>${e.clue} (${e.len})</div>`;
+  li.onclick=()=>{dir=d;sel(e.r,e.c);g.focus()};ol.appendChild(li)})}
+mk(E,'A');mk(E,'D');
+function render(){
+ Object.values(cellEls).forEach(d=>d.classList.remove('w','s'));
+ let word=null;
+ if(cur){let ws=at(cur[0],cur[1],dir);if(!ws.length){dir=dir==='A'?'D':'A';ws=at(cur[0],cur[1],dir)}word=ws[0]}
+ document.querySelectorAll('li.a').forEach(x=>x.classList.remove('a'));
+ if(word){cells(word).forEach(p=>cellEls[key(...p)].classList.add('w'));
+  cellEls[key(...cur)].classList.add('s');
+  const li=document.getElementById('cl'+word.n+word.d);li.classList.add('a');li.scrollIntoView({block:'nearest'});
+  document.getElementById('now').innerHTML=`<b>${word.n} ${word.d==='A'?'Across':'Down'}</b> · ${word.clue} (${word.len})`;
+  const dd=cellEls[key(...cur)];dd.scrollIntoView({block:'nearest',inline:'nearest'})}
+ Object.entries(cellEls).forEach(([k,d])=>{d.querySelector('span').textContent=(val[k]||'').toUpperCase()});
+ E.forEach(e=>{const ok=cells(e).every(p=>val[key(...p)]===D.cells[p[0]][p[1]]);
+  document.getElementById('cl'+e.n+e.d).classList.toggle('done',ok)});
+}
+function sel(r,c){if(cur&&cur[0]==r&&cur[1]==c&&at(r,c,'A').length&&at(r,c,'D').length)dir=dir==='A'?'D':'A';cur=[r,c];render()}
+g.addEventListener('click',e=>{const d=e.target.closest('.l');if(d){sel(+d.dataset.r,+d.dataset.c);g.focus()}});
+function step(n){if(!cur)return;const[r,c]=cur;const p=dir==='A'?[r,c+n]:[r+n,c];if(cellEls[key(...p)]){cur=p}}
+g.addEventListener('keydown',e=>{
+ if(!cur)return;
+ if(/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey){val[key(...cur)]=e.key.toUpperCase();cellEls[key(...cur)].classList.remove('ok','bad');step(1);render();e.preventDefault();return}
+ if(e.key==='Backspace'){const k=key(...cur);if(val[k])val[k]='';else{step(-1);val[key(...cur)]=''}render();e.preventDefault();return}
+ const m={ArrowRight:['A',1],ArrowLeft:['A',-1],ArrowDown:['D',1],ArrowUp:['D',-1]}[e.key];
+ if(m){if(dir!==m[0])dir=m[0];else step(m[1]);render();e.preventDefault()}
+ if(e.key==='Tab'){e.preventDefault();const i=E.findIndex(x=>at(cur[0],cur[1],dir).includes(x));const n=E[(i+(e.shiftKey?-1:1)+E.length)%E.length];dir=n.d;cur=[n.r,n.c];render()}
+});
+const msg=t=>document.getElementById('msg').textContent=t;
+document.getElementById('chk').onclick=()=>{let bad=0,ok=0;
+ Object.entries(cellEls).forEach(([k,d])=>{d.classList.remove('ok','bad');const[r,c]=k.split(',');
+  if(val[k]){const good=val[k]===D.cells[r][c];d.classList.add(good?'ok':'bad');good?ok++:bad++}});
+ const total=Object.keys(cellEls).length;
+ msg(bad?`${bad} wrong letter${bad>1?'s':''} (red).`:ok===total?'Solved. Well done!':`No mistakes so far. ${ok} of ${total} letters filled.`)};
+document.getElementById('rev').onclick=()=>{if(!cur)return;const w=at(cur[0],cur[1],dir)[0];cells(w).forEach(p=>val[key(...p)]=D.cells[p[0]][p[1]]);render()};
+document.getElementById('clr').onclick=()=>{Object.keys(val).forEach(k=>delete val[k]);Object.values(cellEls).forEach(d=>d.classList.remove('ok','bad'));msg('');render()};
+
+let won=false;
+const keysAll=Object.keys(cellEls);
+function progress(){let ok=0;keysAll.forEach(k=>{const[r,c]=k.split(',');if(val[k]===D.cells[r][c])ok++});
+ const total=keysAll.length;
+ document.getElementById('prog').textContent=`${ok} of ${total} letters correct`;
+ document.getElementById('fill').style.width=(100*ok/total)+'%';
+ return ok===total}
+function showWin(){const link=GIFT_LINK,isUrl=/^https?:\/\//i.test(link);
+ document.getElementById('gifttext').textContent=link;
+ const b=document.getElementById('giftbtn');b.hidden=!isUrl;if(isUrl)b.href=link;
+ document.getElementById('win').hidden=false;(isUrl?b:document.getElementById('close')).focus()}
+function afterRender(){const done=progress();const ch=document.getElementById('chest');
+ document.getElementById('chestimg').src=done?IMG_OPEN:IMG_CLOSED;
+ ch.classList.toggle('open',done);ch.setAttribute('aria-label',done?'Open chest: show gift card':'Locked chest');
+ document.getElementById('hint').textContent=done?'Chest unlocked! Tap it to see your gift card again.':'Fill every square correctly to unlock the chest.';
+ if(done&&!won){won=true;msg('Solved. Well done!');setTimeout(showWin,500)}
+ if(!done)won=false}
+const _render=render;render=function(){_render();afterRender()};
+document.getElementById('chest').onclick=()=>{const ch=document.getElementById('chest');if(ch.classList.contains('open'))showWin();else{ch.classList.remove('shake');void ch.offsetWidth;ch.classList.add('shake');msg('The chest is locked. Finish the crossword to open it.')}};
+document.getElementById('close').onclick=()=>{document.getElementById('win').hidden=true;g.focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('win').hidden=true});
+document.querySelectorAll('#chestimg,#winimg').forEach(i=>i.addEventListener('load',()=>{i.style.width=i.naturalWidth*4+'px'}));
+document.getElementById('winimg').src=IMG_OPEN;
+const first=E[0];cur=[first.r,first.c];dir=first.d;render();
+</script>
+
+</body></html>
